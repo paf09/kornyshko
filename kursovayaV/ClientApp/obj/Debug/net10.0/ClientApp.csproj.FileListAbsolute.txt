@@ -1,0 +1,14 @@
+/home/egorf/kursovayaV/ClientApp/obj/Debug/net10.0/ClientApp.GeneratedMSBuildEditorConfig.editorconfig
+/home/egorf/kursovayaV/ClientApp/obj/Debug/net10.0/ClientApp.AssemblyInfoInputs.cache
+/home/egorf/kursovayaV/ClientApp/obj/Debug/net10.0/ClientApp.AssemblyInfo.cs
+/home/egorf/kursovayaV/ClientApp/obj/Debug/net10.0/ClientApp.csproj.CoreCompileInputs.cache
+/home/egorf/kursovayaV/ClientApp/bin/Debug/net10.0/ClientApp
+/home/egorf/kursovayaV/ClientApp/bin/Debug/net10.0/ClientApp.deps.json
+/home/egorf/kursovayaV/ClientApp/bin/Debug/net10.0/ClientApp.runtimeconfig.json
+/home/egorf/kursovayaV/ClientApp/bin/Debug/net10.0/ClientApp.dll
+/home/egorf/kursovayaV/ClientApp/bin/Debug/net10.0/ClientApp.pdb
+/home/egorf/kursovayaV/ClientApp/obj/Debug/net10.0/ClientApp.dll
+/home/egorf/kursovayaV/ClientApp/obj/Debug/net10.0/refint/ClientApp.dll
+/home/egorf/kursovayaV/ClientApp/obj/Debug/net10.0/ClientApp.pdb
+/home/egorf/kursovayaV/ClientApp/obj/Debug/net10.0/ClientApp.genruntimeconfig.cache
+/home/egorf/kursovayaV/ClientApp/obj/Debug/net10.0/ref/ClientApp.dll

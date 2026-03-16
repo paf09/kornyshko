@@ -1,0 +1,158 @@
+{
+  "info": {
+    "name": "Double Transposition Cipher API",
+    "_postman_id": "f2d8d9df-cc0e-4a5b-b4b4-3f21d0bb1a2a",
+    "description": "Коллекция запросов для регистрации/авторизации и шифрования/дешифрования (сервер kursovayaV).",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Auth",
+      "item": [
+        {
+          "name": "Register",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"username\": \"{{username}}\",\n  \"password\": \"{{password}}\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/register",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "register"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Login",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"username\": \"{{username}}\",\n  \"password\": \"{{password}}\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/login",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "login"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Cipher",
+      "item": [
+        {
+          "name": "Encrypt",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status code is 200', function () {",
+                  "  pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "try {",
+                  "  const json = pm.response.json();",
+                  "  if (json && json.resultText) pm.environment.set('cipherText', json.resultText);",
+                  "  if (json && json.historyId !== undefined) pm.environment.set('historyId', String(json.historyId));",
+                  "} catch (e) { }"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"username\": \"{{username}}\",\n  \"password\": \"{{password}}\",\n  \"text\": \"{{plainText}}\",\n  \"rowKey\": \"{{rowKey}}\",\n  \"columnKey\": \"{{columnKey}}\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/encrypt",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "encrypt"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Decrypt",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status code is 200', function () {",
+                  "  pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "try {",
+                  "  const json = pm.response.json();",
+                  "  if (json && json.resultText) pm.environment.set('decryptedText', json.resultText);",
+                  "  if (json && json.historyId !== undefined) pm.environment.set('historyId', String(json.historyId));",
+                  "} catch (e) { }"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"username\": \"{{username}}\",\n  \"password\": \"{{password}}\",\n  \"text\": \"{{cipherText}}\",\n  \"rowKey\": \"{{rowKey}}\",\n  \"columnKey\": \"{{columnKey}}\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/decrypt",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "decrypt"
+              }
+            }
+          }
+        }
+      ]
+    }
+  ]
+}
